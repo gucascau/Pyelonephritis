@@ -85,3 +85,4 @@
 [2026-11-06 10:05:04] [TRACE]   [OmnipathR] 163950 rows before translation, 12858 uniprot IDs in column `uniprot`.
 [2026-11-06 10:05:04] [TRACE]   [OmnipathR] 163950 rows after translation; translated 12858 `uniprot` IDs in column `uniprot` to 12772 `genesymbol` IDs in column `genesymbol`.
 [2026-11-06 10:10:10] [TRACE]   [OmnipathR] Removing database `Orthologous Matrix (OMA) gene pairs` (not used in the past 300 seconds)
+[2026-11-06 13:05:09] [TRACE]   [OmnipathR] Removing database `Ensembl and OMA organism names` (not used in the past 10800 seconds)

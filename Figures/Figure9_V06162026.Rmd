@@ -218,9 +218,7 @@ upset(
 
 ```{r fig9d-heatmap, fig.width=5, fig.height=8}
 group_levels <- c(
-  "SpatialNiches",
-  "SpatialDay1", "SpatialDay3", "SpatialDay5", "SpatialDay7", "SpatialDay28",
-  "MicroArray_D1", "MicroArray_D3", "MicroArray_D7"
+  "SpatialDay1", "SpatialDay3", "SpatialDay5", "SpatialDay7", "SpatialDay28"
 )
 
 # Use the pre-computed combined FC table, filtered to conserved biomarkers
@@ -233,12 +231,17 @@ FinalExpDEGs_conserved <- FinalExpDEGsOriginal %>%
     Group = factor(Group, levels = group_levels)
   )
 
-# Order genes by log2FC in spatial niches (high → low)
+# Plot spatial timepoints only (drop SpatialNiches and microarray columns)
+FinalExpDEGs_conserved <- FinalExpDEGs_conserved %>%
+  filter(!is.na(Group))
+
+# Order genes by mean log2FC across spatial timepoints (high → low)
 gene_order <- FinalExpDEGs_conserved %>%
-  filter(Group == "SpatialNiches") %>%
-  arrange(desc(log2FoldChange)) %>%
+  group_by(Gene) %>%
+  summarise(mean_log2FC = mean(log2FoldChange, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(mean_log2FC)) %>%
   pull(Gene)
-# append any genes missing from SpatialNiches group
+# append any genes missing from the spatial timepoints
 gene_order <- c(gene_order, setdiff(FinalOverallapping, gene_order))
 
 FinalExpDEGs_conserved$Gene <- factor(FinalExpDEGs_conserved$Gene, levels = gene_order)
@@ -268,19 +271,19 @@ Fig9D_Heatmap <- ggplot(FinalExpDEGs_conserved,
     legend.title     = element_text(size = 8),
     legend.text      = element_text(size = 7),
     legend.key.size  = unit(0.4, "cm"),
-    panel.grid       = element_blank(),
+    # panel.grid       = element_blank(),
     plot.title       = element_text(hjust = 0.5, size = 9, face = "bold")
   ) +
   labs(
-    title = "Candidate APN biomarkers across datasets\n(box = microarray Cohort 1 validation)",
+    title = "Candidate APN biomarkers across spatial timepoints",
     x = NULL, y = NULL
   )
 
 ggsave(
   filename = paste0(Outdir, "Figure9D_CandidateBiomarker_Heatmap.pdf"),
   plot     = Fig9D_Heatmap,
-  width    = 5,
-  height   = max(4, n_genes * 0.28 + 1.5)
+  width    = 3,
+  height   = 7.5
 )
 Fig9D_Heatmap
 ```
@@ -436,12 +439,15 @@ top_classical_for_spatial <- c(
   "Arg1","Lcn2",
   "Gsdmd","Rnase6",
   "Icam1","Vcam1",
-  "Padi4"
+  "Padi4", "Tgfb1",
+  "Acta2","Mmp2",
+  "Havcr1","Nfe2l2","Ccl2",
+  "Col4a1","Col3a1","Col1a1"
 )
 top_classical_present <- top_classical_for_spatial[
   top_classical_for_spatial %in% rownames(Pyelonephritis_Infection)]
 
-DefaultAssay(Pyelonephritis_Infection) <- "RNA"
+# DefaultAssay(Pyelonephritis_Infection) <- "SCT"
 
 for (gene in top_classical_present) {
   tryCatch({

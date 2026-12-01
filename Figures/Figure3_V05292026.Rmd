@@ -135,7 +135,8 @@ timepoint_order <- timepoint_order[timepoint_order %in% levels(factor(Idents(N8_
 Idents(N8_obj)  <- factor(Idents(N8_obj), levels = timepoint_order)
 
 # Urothelial differentiation hierarchy: basal → intermediate → superficial
-proliferation_markers   <- c("Mki67", "Top2a", "Pcna", "Cdk1")
+# proliferation_markers   <- c("Mki67", "Top2a", "Pcna", "Cdk1")
+proliferation_markers   <- c("Pcna", "Cdk1")
 differentiation_markers <- c(
   # Superficial / umbrella cells (fully differentiated)
   "Upk1a", "Upk1b", "Upk2", "Upk3a", "Upk3b",
@@ -503,7 +504,9 @@ Idents(UROcells) <- factor(UROcells@meta.data$TimepointPop, levels = combined_or
 # Idents(UROcells) <- factor(UROcells@meta.data$UROAnnotation, levels = c("hURO", "aURO"))
 # Urothelial differentiation hierarchy: basal → intermediate → superficial
 # Urothelial differentiation hierarchy: basal → intermediate → superficial
-proliferation_markers   <- c("Mki67", "Top2a", "Pcna", "Cdk1")
+# proliferation_markers   <- c("Mki67", "Top2a", "Pcna", "Cdk1")
+
+proliferation_markers   <- c("Pcna", "Cdk1")
 differentiation_markers <- c(
     # Superficial / umbrella cells (fully differentiated)
   "Upk1a", "Upk1b", "Upk2", "Upk3a", "Upk3b",

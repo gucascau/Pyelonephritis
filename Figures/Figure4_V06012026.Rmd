@@ -758,10 +758,13 @@ amp_genes <- c(
   "Camp", "Defa1", "Defa2", "Defb1", "Defb2", "Defb3", "Defb4",
   "Defb14", "Defb24", "Reg3g", "Reg3b",
   "S100a7", "S100a8", "S100a9",
-  "Ltf", "Lyz1", "Ctsg", "Ctsb", "Lcn2", "Pi3",
-  "Hamp", "Sftpa1", "Sftpd", "Pla2g2a",
-  "Mpo", "Elane", "Rnase2", "Rnase4",
-  "Mbd1", "Mbd2", "Ear2", "Ear11", "Ear6"
+  "Ltf", "Lyz1", "Ctsg", "Ctsb", "Lcn2", 
+  #"Pi3",
+  #"Hamp", "Sftpa1", "Sftpd", "Pla2g2a",
+  # "Mpo", "Elane", 
+  "Rnase2", "Rnase4",
+  "Mbd1", "Mbd2", "Ear2"
+  #  "Ear11", "Ear6"
 )
 # amp_genes <- c("Lcn2", "Defb1", "Defb4", "Camp", "S100a8", "S100a9", "Slpi", "Reg3g", "Nos2")
 
@@ -788,7 +791,7 @@ Fig4J_AMP_DotPlot <- DotPlot(
 ggsave(
   filename = paste0(Outdir, "Figure4J_CD_AMP_DotPlot.pdf"),
   plot     = Fig4J_AMP_DotPlot,
-  width    = 9, height = 5
+  width    = 6, height = 5
 )
 Fig4J_AMP_DotPlot
 ```
@@ -1278,7 +1281,7 @@ ggsave(
 
 ```
 
-# Generate the dotplot for Inflammatory marker expression across CD subsets and timepoints (Figure S5E, S5E)
+# Generate the dotplot for Inflammatory marker expression across CD subsets and timepoints (Figure S5D, S5E)
 ```{r}
 Idents(CDcells) <- factor(CDcells@meta.data$SubsetTimepoint, levels = combined_order)
 
@@ -1288,12 +1291,11 @@ inflammatory_markers <- c(
   # Chemokines
   "Cxcl1", "Cxcl2", "Cxcl5", "Cxcl10", "Ccl2", "Ccl5",
   # NF-kB / signaling
-  "Nfkb1", "Rela", "Nlrp3",
-  # Injury / inflammation
-  "C3", "Nos2"
+  "Nfkb1", "Rela", "Nlrp3"
+  #"Hmgb1"
 )
 
-FigS5F_DotPlot <- DotPlot(
+FigS5D_DotPlot <- DotPlot(
   CDcells,
   features  = inflammatory_markers,
  #cols      = c("lightgrey", "#E31A1C"),
@@ -1317,8 +1319,8 @@ FigS5F_DotPlot <- DotPlot(
   )
 
 ggsave(
-  filename = paste0(Outdir, "Figure5SF_CD_Inflammatory_DotPlot.pdf"),
-  plot     = FigS5F_DotPlot,
+  filename = paste0(Outdir, "Figure5SD_CD_Inflammatory_DotPlot.pdf"),
+  plot     = FigS5D_DotPlot,
   width    = 5, height = 4
 )
 ```
